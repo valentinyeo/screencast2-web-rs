@@ -1,21 +1,17 @@
 # Project context
 
-Pi appends this file to its system prompt for sessions in this repo. A child project rewrites this section on day one; what follows describes rat-stack itself.
+Pi appends this file to its system prompt for sessions in this repository. It is product context, not law. `AGENTS.md` is the law and `VISION.md` is the intent.
 
-- `typecheck` and `check` run `@yielded/effect-tsrs` `0.2.3` with `--strict --type-check`, so TypeScript errors and Effect errors and warnings fail. Without `--type-check`, this version checks only Effect diagnostics. It bundles tsrs `8f135f106a63`, contained in plain tsrs `0.20.0`. Patched TypeScript `7.0.2` / `@effect/tsgo` `0.55.0` runs through `typecheck:tsc` and `typecheck:parity` at the switch and on checker bumps, not on every CI run. Report any checker disagreement.
-- Agent edit loop: `pnpm typecheck:fast` keeps plain tsrs `0.20.1-ts7.1.0-beta`, targeting TypeScript `7.1.0-beta`. It still has no Effect diagnostics; use `typecheck` or `check` for those.
-- Validation gate: `pnpm turbo run check test build`. Lefthook runs `pnpm check` and `pnpm test` on commit; CI runs the full gate on a cold cache.
-- Domain terms: a **capability** (`defineCapability` in `packages/core`) is one named, schema-typed behavior; a **projection** (`packages/capability`) turns capabilities into a CLI command, an HTTP API, an MCP toolkit, or code mode; the **fence** is the type-aware lint, Effect language-service diagnostics, and hooks that make bypasses fail loudly.
-- Active constraint: XState `6.0.0-alpha.71` and `@xstate/effect` `1.0.0-alpha.10` move together. Invoked Effect errors carry `EffectFailure<E>`; preserve `event.error.cause` and lift it with `Effect.failCause`. Use the compiled `@xstate/effect/oxlint` rule at error severity. `AGENTS.md` owns the Stack contract.
-- Current focus: keep the template instantiable. Any change must survive `gh repo create <name> --template joelhooks/rat-stack` followed by a cold `pnpm install` and the full gate.
-
-## Brain procedures
-
-`.brain/` is the agent-connected project brain (PARA: projects, areas, resources, archives).
-
-- Organize by usefulness — ask: where will this be useful next?
-- Keep notes atomic, linked, source-grounded, authored as `.svx`.
-- Capture only durable decisions, terms, tradeoffs, gotchas, sources, questions, and review feedback.
-- Refine captures into graph edges, backlinks, summaries, and canonical concepts.
-- Express knowledge as code, docs, decisions, UI, issues, or plans. Storage is not the goal; output is.
-- No PKM ceremony, no append-only logs as truth, no generic static-site sludge.
+- This repository is screencast2.com: the site that stores, plays, edits and shares screenshots and recordings sent by the Screencast2 capture app.
+- Product rules live in `AGENTS.md`: share links, screenshots, videos, the admin area, the three themes and the look. Read them before a page, a route or a capability.
+- The three themes are Day, Dark and AMOLED Black. Dark is the default. The one accent is `#0070f3`. Never add a second accent.
+- Share links: a screenshot is `/{id}.png`, a video page is `/{id}`, and the id is five characters. Links never expire and never change. Old links keep working through the move.
+- The original upload is never overwritten. A video edit is a new version in the metadata, not a replacement file.
+- Admin is Cloudflare Access through the `CF_Authorization` claim. Admin responses are `private, no-store`.
+- The site runs on Rat Stack, pinned at `10152920`: Effect `4.1.2`, Foldkit `0.170.0` with `@foldkit/ui` and `@foldkit/vite-plugin`, Alchemy `2.0.0-beta.85`, TypeScript `7.0.2` strict, and pnpm `11.3.0` on Node `24.18.0`.
+- `apps/web/src/entry.server.ts` prerenders `/` at build time and answers every other path with 404 until its slice adds the route. Keep one server entry.
+- `apps/web/src/website.ts` and `apps/infra/alchemy.run.ts` are the only place the cloud is declared. Do not create a resource outside the Stack.
+- The fence is `pnpm check`, `pnpm test`, `pnpm build`, lefthook, and the hooks that block `git --no-verify`. If a hook fails, fix it.
+- Every push and pull request runs the secret scan. A key-shaped string is a leak; never widen the allowlist for a real key. The reason is in `AGENTS.md`.
+- No comments in code. A tool directive needs a reason after `--`; a type assertion needs one `SAFETY:` line. Everything else goes in a name, a test, the commit or `AGENTS.md`.
+- Current focus: the eighteen-slice move at https://app.hypertask.ai/detail/project-2060/2017. The old site stays live until the cutover slice. No page replaces an old one until it matches.
