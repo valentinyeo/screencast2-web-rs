@@ -1,0 +1,141 @@
+import * as stylex from "@stylexjs/stylex";
+
+import { site } from "../tokens.stylex.js";
+
+export const styles = stylex.create({
+  brand: {
+    alignItems: "center",
+    color: site.text,
+    display: "flex",
+    fontSize: "1.05rem",
+    fontWeight: 700,
+    gap: "0.5rem",
+    letterSpacing: "-0.01em",
+    textDecoration: "none",
+  },
+  brandDot: {
+    backgroundColor: site.accent,
+    borderRadius: "999px",
+    display: "inline-block",
+    height: "0.55rem",
+    width: "0.55rem",
+  },
+  footer: {
+    borderTop: `1px solid ${site.border}`,
+    color: site.mutedText,
+    fontSize: "0.875rem",
+    marginTop: "4rem",
+    paddingBlock: "1.5rem",
+  },
+  groupHeading: {
+    color: site.mutedText,
+    fontSize: "0.8rem",
+    letterSpacing: "0.08em",
+    marginBlock: "2rem 0.5rem",
+    textTransform: "uppercase",
+  },
+  header: {
+    alignItems: "center",
+    borderBottom: `1px solid ${site.border}`,
+    display: "flex",
+    flexWrap: "wrap",
+    gap: "1rem",
+    justifyContent: "space-between",
+    paddingBlock: "1rem",
+  },
+  hero: {
+    paddingBlock: "5rem 1rem",
+  },
+  heroHeading: {
+    fontSize: "clamp(2rem, 5vw, 3.25rem)",
+    letterSpacing: "-0.03em",
+    lineHeight: 1.05,
+    margin: 0,
+    maxWidth: "24ch",
+  },
+  heroIntro: {
+    color: site.mutedText,
+    fontSize: "1.05rem",
+    lineHeight: 1.6,
+    marginBlock: "1.25rem 0",
+    maxWidth: "60ch",
+  },
+  key: {
+    backgroundColor: site.codeBackground,
+    border: `1px solid ${site.border}`,
+    borderRadius: "0.35rem",
+    color: site.text,
+    fontFamily: "ui-monospace, SFMono-Regular, Menlo, Consolas, monospace",
+    fontSize: "0.85em",
+    padding: "0.15rem 0.4rem",
+    whiteSpace: "nowrap",
+  },
+  menuButton: {
+    backgroundColor: site.surface,
+    border: `1px solid ${site.border}`,
+    borderRadius: "0.5rem",
+    color: site.text,
+    cursor: "pointer",
+    display: "block",
+    fontSize: "0.9rem",
+    padding: "0.45rem 0.8rem",
+  },
+  nav: {
+    width: "100%",
+  },
+  navClosed: {
+    display: { "@media (min-width: 48rem)": "flex", default: "none" },
+  },
+  navLink: {
+    color: site.mutedText,
+    textDecoration: "none",
+  },
+  navList: {
+    display: "flex",
+    flexWrap: "wrap",
+    gap: "1.25rem",
+    listStyle: "none",
+    margin: 0,
+    padding: "0 0 0.5rem",
+  },
+  navOpen: {
+    display: "flex",
+  },
+  page: {
+    marginInline: "auto",
+    maxWidth: site.contentWidth,
+    paddingInline: "1.5rem",
+  },
+  sectionHeading: {
+    fontSize: "1.5rem",
+    letterSpacing: "-0.02em",
+    margin: "0 0 0.5rem",
+  },
+  sectionIntro: {
+    color: site.mutedText,
+    lineHeight: 1.6,
+    margin: 0,
+    maxWidth: "68ch",
+  },
+  skipLink: {
+    backgroundColor: site.surface,
+    border: `1px solid ${site.border}`,
+    borderRadius: "0.5rem",
+    color: site.text,
+    insetBlockStart: { ":focus-visible": "1rem", default: "-10rem" },
+    insetInlineStart: "1rem",
+    padding: "0.5rem 0.75rem",
+    position: "absolute",
+  },
+  table: {
+    borderCollapse: "collapse",
+    fontSize: "0.95rem",
+    width: "100%",
+  },
+  tableCell: {
+    borderBottom: `1px solid ${site.border}`,
+    padding: "0.7rem 0.75rem 0.7rem 0",
+    textAlign: "start",
+    verticalAlign: "middle",
+  },
+});
