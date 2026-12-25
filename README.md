@@ -4,7 +4,7 @@
 
 The site is a Foldkit app in `apps/web`, deployed as a Cloudflare Worker by the Alchemy Stack in `apps/infra`. Capabilities project onto a command, an HTTP API, an MCP toolkit, an RPC surface, and code mode through `packages/capability`.
 
-`AGENTS.md` is the law for agents. `VISION.md` carries intent. The old Pages site in `valentinyeo/screencast2-web` keeps serving until the cutover slice.
+`AGENTS.md` is the law for agents. `VISION.md` carries intent. The product rules, the three themes and the look live in `AGENTS.md`. The old Pages site in `valentinyeo/screencast2-web` keeps serving until the cutover slice.
 
 ## Local setup
 
@@ -27,4 +27,4 @@ pnpm infra:plan     # preview the Alchemy Stack diff
 pnpm infra:deploy   # apply the Stack
 ```
 
-The same gates run in GitHub Actions on every pull request (`.github/workflows/ci.yml`). Nothing builds on our own server.
+The same gates run in GitHub Actions on every pull request (`.github/workflows/ci.yml`). Every push and pull request also runs the secret scan (`.github/workflows/gitleaks.yml`); the reason is in `AGENTS.md`. Nothing builds on our own server.
